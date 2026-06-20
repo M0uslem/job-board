@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In — JobBoard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="auth-page">
+      <div class="card auth-card">
+        <div class="auth-card-header">
+          <div class="auth-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          </div>
+          <h1>Welcome back</h1>
+          <p class="muted">Sign in to your JobBoard account</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@company.com" />
+            <p class="form-error hidden" id="email-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password" />
+              <button type="button" class="password-toggle" id="password-toggle" aria-label="Show password">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="form-error hidden" id="password-error"></p>
+          </div>
+          <button type="submit" class="btn btn-primary" id="login-btn" style="width: 100%">Sign in</button>
+        </form>
+
+        <p class="auth-footer">Don't have an account? <a href="register.html">Register</a></p>
+      </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+      bootNavbar();
+      if (isLoggedIn()) location.href = 'dashboard.html';
+      initPasswordToggle('password', 'password-toggle');
+
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailEl = document.getElementById('email');
+        const passwordEl = document.getElementById('password');
+        const email = emailEl.value.trim();
+        const password = passwordEl.value;
+        let valid = true;
+
+        clearFieldError('email');
+        clearFieldError('password');
+
+        if (!email) {
+          setFieldError('email', 'Email is required');
+          valid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError('email', 'Enter a valid email address');
+          valid = false;
+        }
+
+        if (!password) {
+          setFieldError('password', 'Password is required');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const btn = document.getElementById('login-btn');
+        setButtonLoading(btn, true);
+        showLoader(true);
+        try {
+          const { token, user } = await api.auth.login({ email, password });
+          setSession(token, user);
+          showToast('Welcome back!');
+          setTimeout(() => (location.href = 'dashboard.html'), 600);
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          setButtonLoading(btn, false);
+          showLoader(false);
+        }
+      });
+    </script>
+  </body>
+</html>

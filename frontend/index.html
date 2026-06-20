@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobBoard — Find Your Dream Job Faster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <section class="hero container">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--2" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge animate-in">
+          <span class="hero-badge-dot"></span>
+          2,400+ jobs posted this month
+        </div>
+        <h1 class="animate-in animate-in-delay-1">
+          Find Your Dream Job <span class="gradient-text">Faster</span>
+        </h1>
+        <p class="animate-in animate-in-delay-2">
+          Discover thousands of opportunities from top companies around the world.
+        </p>
+        <div class="hero-buttons animate-in animate-in-delay-3">
+          <a href="jobs.html" class="btn btn-primary btn-xl">Find Jobs</a>
+          <a href="create-job.html" class="btn btn-ghost btn-xl">Post a Job</a>
+        </div>
+
+        <div class="hero-search-wrap animate-in animate-in-delay-4">
+          <div class="hero-search">
+            <input type="search" id="hero-search" placeholder="Search roles, companies, skills…" />
+            <a href="jobs.html" class="btn btn-primary">Search</a>
+          </div>
+        </div>
+
+        <div class="hero-trust animate-in animate-in-delay-4">
+          <span class="hero-trust-label">Trusted by teams at</span>
+          <div class="trust-logos">
+            <span class="trust-logo">Stripe</span>
+            <span class="trust-logo">Notion</span>
+            <span class="trust-logo">Linear</span>
+            <span class="trust-logo">Vercel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Platform</span>
+          <h2>Built for modern hiring</h2>
+          <p>Real-time data powering your job search experience</p>
+        </div>
+        <div class="stats-grid">
+          <div class="card stat-card stat-card--purple card-hover">
+            <div class="stat-icon">💼</div>
+            <div class="stat-value" id="stat-jobs">—</div>
+            <div class="stat-label">Open Positions</div>
+          </div>
+          <div class="card stat-card stat-card--blue card-hover">
+            <div class="stat-icon">🏢</div>
+            <div class="stat-value" id="stat-companies">—</div>
+            <div class="stat-label">Companies Hiring</div>
+          </div>
+          <div class="card stat-card stat-card--green card-hover">
+            <div class="stat-icon">👥</div>
+            <div class="stat-value">10k+</div>
+            <div class="stat-label">Active Candidates</div>
+          </div>
+          <div class="card stat-card stat-card--amber card-hover">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-value">98%</div>
+            <div class="stat-label">Satisfaction Rate</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-header">
+        <span class="eyebrow">Featured</span>
+        <h2>Top opportunities</h2>
+        <p>Curated roles from companies actively hiring right now</p>
+      </div>
+      <div id="featured-jobs" class="jobs-grid"></div>
+      <div class="section-footer">
+        <a href="jobs.html" class="btn btn-outline btn-lg">Explore all positions →</a>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="companies">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Companies</span>
+          <h2>Top companies hiring</h2>
+          <p>Join teams that are shaping the future of work</p>
+        </div>
+        <div id="top-companies" class="companies-grid"></div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-header">
+        <span class="eyebrow">Testimonials</span>
+        <h2>Loved by professionals</h2>
+        <p>See what our community has to say about their experience</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="card testimonial-card card-hover">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"JobBoard helped me land my dream role at a Series B startup in just two weeks. The application process was seamless."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SK</div>
+            <div>
+              <div class="testimonial-name">Sarah Kim</div>
+              <div class="testimonial-role">Product Designer at Notion</div>
+            </div>
+          </div>
+        </div>
+        <div class="card testimonial-card card-hover">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"As a recruiter, this platform transformed how we hire. Quality candidates and an intuitive dashboard make all the difference."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MR</div>
+            <div>
+              <div class="testimonial-name">Marcus Rivera</div>
+              <div class="testimonial-role">Head of Talent at Stripe</div>
+            </div>
+          </div>
+        </div>
+        <div class="card testimonial-card card-hover">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The best job board I've used. Clean design, relevant listings, and I got three interview callbacks within a month."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AL</div>
+            <div>
+              <div class="testimonial-name">Alex Liu</div>
+              <div class="testimonial-role">Software Engineer at Linear</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">About</span>
+          <h2>The future of hiring is here</h2>
+          <p>JobBoard connects talented professionals with companies that value growth, innovation, and culture.</p>
+        </div>
+        <div class="stats-grid" style="max-width:900px;margin:0 auto">
+          <div class="card stat-card stat-card--purple card-hover">
+            <div class="stat-icon">🚀</div>
+            <div class="stat-value">2024</div>
+            <div class="stat-label">Founded</div>
+          </div>
+          <div class="card stat-card stat-card--blue card-hover">
+            <div class="stat-icon">🌍</div>
+            <div class="stat-value">50+</div>
+            <div class="stat-label">Countries</div>
+          </div>
+          <div class="card stat-card stat-card--green card-hover">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-value">24h</div>
+            <div class="stat-label">Avg. Response Time</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="cta">
+        <h2>Ready to take the next step?</h2>
+        <p>Join thousands of professionals finding their perfect match on JobBoard.</p>
+        <a href="register.html" class="btn btn-ghost btn-lg">Get Started Free</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <span class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+              Job<span>Board</span>
+            </a>
+            <p>The modern hiring platform trusted by startups and enterprises worldwide.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="jobs.html">Browse Jobs</a>
+            <a href="create-job.html">Post a Job</a>
+            <a href="register.html">Create Account</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#about">About</a>
+            <a href="#companies">Companies</a>
+            <a href="jobs.html">Careers</a>
+          </div>
+          <div class="footer-col">
+            <h4>Account</h4>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="dashboard.html">Dashboard</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 JobBoard. All rights reserved.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="GitHub">GH</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/jobs.js"></script>
+    <script>
+      bootNavbar('home');
+      loadHomeFeatured();
+      document.getElementById('hero-search')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          window.location.href = `jobs.html?search=${encodeURIComponent(e.target.value)}`;
+        }
+      });
+    </script>
+  </body>
+</html>

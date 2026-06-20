@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Job — JobBoard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="container dashboard-page">
+      <a href="dashboard.html" class="back-link">← Back to dashboard</a>
+      <div class="page-header-block" style="margin-bottom: 2rem">
+        <span class="eyebrow">Recruiter</span>
+        <h1 class="page-title" id="page-title">Create Job</h1>
+        <p class="page-subtitle">Fill in the details for your new job posting</p>
+      </div>
+
+      <div class="card form-card-wide">
+        <form id="job-form">
+          <div class="form-group">
+            <label for="title">Job Title <span class="required">*</span></label>
+            <input type="text" id="title" name="title" required placeholder="e.g. Senior Software Engineer" />
+          </div>
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" placeholder="Company name" />
+          </div>
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" placeholder="Remote, New York, etc." />
+          </div>
+          <div class="form-group">
+            <label for="salary">Salary</label>
+            <input type="text" id="salary" name="salary" placeholder="$80,000 - $120,000" />
+          </div>
+          <div class="form-group">
+            <label for="skills">Skills (comma-separated)</label>
+            <input type="text" id="skills" name="skills" placeholder="JavaScript, React, Node.js" />
+          </div>
+          <div class="form-group">
+            <label for="description">Description <span class="required">*</span></label>
+            <textarea id="description" name="description" required placeholder="Role overview and responsibilities…"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="requirements">Requirements</label>
+            <textarea id="requirements" name="requirements" placeholder="Qualifications and experience needed…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="job-submit-btn">Publish Job</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p class="muted">© 2026 JobBoard</p>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+      bootNavbar('create').then(() => initCreateJobForm());
+    </script>
+  </body>
+</html>

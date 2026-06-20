@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Jobs — JobBoard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="container">
+      <header class="jobs-page-header">
+        <span class="eyebrow">Careers</span>
+        <h1 class="page-title">Browse open roles</h1>
+        <p class="page-subtitle">Filter by location, salary, category, or skills to find your perfect match</p>
+      </header>
+
+      <div class="category-pills" id="category-pills">
+        <button type="button" class="category-pill active" data-category="">All</button>
+        <button type="button" class="category-pill" data-category="engineering">Engineering</button>
+        <button type="button" class="category-pill" data-category="design">Design</button>
+        <button type="button" class="category-pill" data-category="product">Product</button>
+        <button type="button" class="category-pill" data-category="marketing">Marketing</button>
+        <button type="button" class="category-pill" data-category="sales">Sales</button>
+        <button type="button" class="category-pill" data-category="data">Data</button>
+      </div>
+
+      <div class="jobs-layout">
+        <aside class="filters-sidebar">
+          <h3>Filters</h3>
+
+          <div class="filter-group">
+            <label for="search">Search</label>
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="search" placeholder="Job title, skills…" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-location">Location</label>
+            <input type="text" id="filter-location" placeholder="Remote, New York…" />
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-company">Company</label>
+            <input type="text" id="filter-company" placeholder="Company name" />
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-salary">Salary Range</label>
+            <select id="filter-salary">
+              <option value="">Any salary</option>
+              <option value="0-50000">Up to $50k</option>
+              <option value="50000-100000">$50k – $100k</option>
+              <option value="100000-150000">$100k – $150k</option>
+              <option value="150000+">$150k+</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-sm" id="clear-filters" style="width:100%">Clear all filters</button>
+        </aside>
+
+        <div class="jobs-main">
+          <div class="jobs-main-header">
+            <p class="jobs-count" id="jobs-count">Loading jobs…</p>
+          </div>
+          <div id="jobs-grid" class="jobs-grid"></div>
+          <div id="jobs-empty" class="empty-state card hidden">
+            <p>No jobs match your filters. Try adjusting your search.</p>
+            <a href="jobs.html" class="btn btn-outline">Clear filters</a>
+          </div>
+          <div id="pagination"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© 2026 JobBoard</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/jobs.js"></script>
+    <script>
+      bootNavbar('jobs');
+      (async () => {
+        const params = new URLSearchParams(location.search);
+        await loadJobsPage();
+        if (params.get('search')) {
+          const el = document.getElementById('search');
+          el.value = params.get('search');
+          el.dispatchEvent(new Event('input'));
+        }
+      })();
+    </script>
+  </body>
+</html>

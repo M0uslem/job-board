@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — JobBoard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="container dashboard-page">
+      <div id="candidate-dashboard" class="hidden dashboard-shell">
+        <div class="dashboard-header">
+          <div class="page-header-block">
+            <span class="eyebrow">Candidate</span>
+            <h1 class="page-title">Application pipeline</h1>
+            <p class="page-subtitle">Track every role you've applied to in one place</p>
+          </div>
+          <a href="jobs.html" class="btn btn-primary">Browse Jobs</a>
+        </div>
+
+        <div class="dashboard-stats">
+          <div class="card stat-card stat-card--purple card-hover">
+            <div class="stat-icon">📋</div>
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Applications</div>
+          </div>
+          <div class="card stat-card stat-card--amber card-hover">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-value" id="stat-pending">0</div>
+            <div class="stat-label">Pending</div>
+          </div>
+          <div class="card stat-card stat-card--green card-hover">
+            <div class="stat-icon">✓</div>
+            <div class="stat-value" id="stat-accepted">0</div>
+            <div class="stat-label">Accepted</div>
+          </div>
+          <div class="card stat-card stat-card--red card-hover">
+            <div class="stat-icon">✕</div>
+            <div class="stat-value" id="stat-rejected">0</div>
+            <div class="stat-label">Rejected</div>
+          </div>
+        </div>
+
+        <div class="dashboard-section">
+          <div class="dashboard-section-title">
+            <h2>Your applications</h2>
+            <span class="count-badge" id="apps-count">0 roles</span>
+          </div>
+          <div id="applications-list" class="jobs-grid"></div>
+        </div>
+      </div>
+
+      <div id="recruiter-dashboard" class="hidden dashboard-shell">
+        <div class="dashboard-header">
+          <div class="page-header-block">
+            <span class="eyebrow">Recruiter</span>
+            <h1 class="page-title">Hiring dashboard</h1>
+            <p class="page-subtitle">Manage listings and review top talent</p>
+          </div>
+          <a href="create-job.html" class="btn btn-primary">+ Post new job</a>
+        </div>
+
+        <div class="dashboard-stats dashboard-stats--recruiter">
+          <div class="card stat-card stat-card--purple card-hover">
+            <div class="stat-icon">📌</div>
+            <div class="stat-value" id="stat-total-jobs">0</div>
+            <div class="stat-label">Jobs Posted</div>
+          </div>
+          <div class="card stat-card stat-card--blue card-hover">
+            <div class="stat-icon">📥</div>
+            <div class="stat-value" id="stat-total-apps">0</div>
+            <div class="stat-label">Applications Received</div>
+          </div>
+          <div class="card stat-card stat-card--green card-hover">
+            <div class="stat-icon">🟢</div>
+            <div class="stat-value" id="stat-active-jobs">0</div>
+            <div class="stat-label">Active Jobs</div>
+          </div>
+        </div>
+
+        <div class="dashboard-section">
+          <div class="dashboard-section-title">
+            <h2>Your job postings</h2>
+          </div>
+          <div id="recruiter-jobs-table" class="recruiter-table-wrap hidden"></div>
+          <div id="recruiter-jobs" class="jobs-grid" style="margin-top: 1.5rem"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© 2026 JobBoard</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="jobs.html">Jobs</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/jobs.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+      bootNavbar('dashboard').then(() => initDashboard());
+    </script>
+  </body>
+</html>

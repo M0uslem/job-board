@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — JobBoard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="auth-page">
+      <div class="card auth-card">
+        <div class="auth-card-header">
+          <div class="auth-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          </div>
+          <h1>Create account</h1>
+          <p class="muted">Join as a candidate or recruiter</p>
+        </div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Jane Doe" />
+            <p class="form-error hidden" id="name-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="you@company.com" />
+            <p class="form-error hidden" id="email-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" required minlength="6" placeholder="Min. 6 characters" />
+              <button type="button" class="password-toggle" id="password-toggle" aria-label="Show password">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="form-error hidden" id="password-error"></p>
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <input type="hidden" id="role" name="role" value="candidate" />
+            <div class="role-toggle">
+              <div class="role-option active" data-role="candidate">Candidate</div>
+              <div class="role-option" data-role="recruiter">Recruiter</div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="register-btn" style="width: 100%">Create account</button>
+        </form>
+
+        <p class="auth-footer">Already have an account? <a href="login.html">Login</a></p>
+      </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+      bootNavbar();
+      if (isLoggedIn()) location.href = 'dashboard.html';
+      initPasswordToggle('password', 'password-toggle');
+
+      document.querySelectorAll('.role-option').forEach((el) => {
+        el.addEventListener('click', () => {
+          document.querySelectorAll('.role-option').forEach((o) => o.classList.remove('active'));
+          el.classList.add('active');
+          document.getElementById('role').value = el.dataset.role;
+        });
+      });
+
+      document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const body = {
+          name: document.getElementById('name').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value,
+          role: document.getElementById('role').value,
+        };
+        let valid = true;
+
+        ['name', 'email', 'password'].forEach(clearFieldError);
+
+        if (!body.name) { setFieldError('name', 'Name is required'); valid = false; }
+        if (!body.email) { setFieldError('email', 'Email is required'); valid = false; }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) { setFieldError('email', 'Enter a valid email'); valid = false; }
+        if (!body.password) { setFieldError('password', 'Password is required'); valid = false; }
+        else if (body.password.length < 6) { setFieldError('password', 'Password must be at least 6 characters'); valid = false; }
+
+        if (!valid) return;
+
+        const btn = document.getElementById('register-btn');
+        setButtonLoading(btn, true);
+        showLoader(true);
+        try {
+          await api.auth.register(body);
+          showToast('Account created! Please sign in.');
+          setTimeout(() => (location.href = 'login.html'), 800);
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          setButtonLoading(btn, false);
+          showLoader(false);
+        }
+      });
+    </script>
+  </body>
+</html>
